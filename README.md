@@ -40,6 +40,7 @@
 [Ooklaserver](https://github.com/Xiechengqi/scripts/edit/master/install/Ooklaserver/install.sh) | `curl -SsL https://install.xiecq.top/install/Ooklaserver/install.sh \| sudo bash` |
 [OpenCode](https://github.com/Xiechengqi/scripts/edit/master/install/OpenCode/install.sh) | `curl -SsL https://install.xiecq.top/install/OpenCode/install.sh \| sudo bash` |
 [Openconncet](https://github.com/Xiechengqi/scripts/edit/master/install/Openconncet/install.sh) | `curl -SsL https://install.xiecq.top/install/Openconncet/install.sh \| sudo bash` |
+[Pi](https://github.com/Xiechengqi/scripts/edit/master/install/Pi/install.sh) | `curl -SsL https://install.xiecq.top/install/Pi/install.sh \| sudo bash` |
 [Postgres](https://github.com/Xiechengqi/scripts/edit/master/install/Postgres/install.sh) | `curl -SsL https://install.xiecq.top/install/Postgres/install.sh \| sudo bash` |
 [Promtail](https://github.com/Xiechengqi/scripts/edit/master/install/Promtail/install.sh) | `curl -SsL https://install.xiecq.top/install/Promtail/install.sh \| sudo bash` |
 [Pyenv](https://github.com/Xiechengqi/scripts/edit/master/install/Pyenv/install.sh) | `curl -SsL https://install.xiecq.top/install/Pyenv/install.sh \| sudo bash` |
