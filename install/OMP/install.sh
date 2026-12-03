@@ -45,7 +45,14 @@ EXEC "ln -fs ${OMP_HOME} ${installPath}/data"
 cat >> ${installPath}/env << EOF
 ### Add To \$HOME/.bashrc
 ## Oh My Pi
-export OMP_HOME=\$HOME/.omp
+# Anthropic API(without /v1 anthropic-messages) OR OpenAI API(with /v1 openai-completions)
+export OMP_HOME=\$HOME/.omp/agent
+export OMP_API_TYPE=openai-completions
+export OMP_BASE_URL=
+export OMP_API_KEY=
+export OMP_MODEL=
+mkdir -p \${OMP_HOME} && echo -e "{\"providers\":{\"custom-api\":{\"baseUrl\":\"\${OMP_BASE_URL}\",\"api\":\"\${OMP_API_TYPE}\",\"apiKey\":\"OMP_API_KEY\",\"models\":[{\"id\":\"\${OMP_MODEL}\"}]}}}" > \${OMP_HOME}/models.json
+alias omp="OMP_CODING_AGENT_DIR=\${OMP_HOME} OMP_API_KEY=\${OMP_API_KEY} omp --provider custom-api --model \${OMP_MODEL} --api-key \${OMP_API_KEY}"
 EOF
 
 # download tarball
