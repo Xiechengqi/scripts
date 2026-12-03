@@ -37,6 +37,7 @@
 [NPS](https://github.com/Xiechengqi/scripts/edit/master/install/NPS/install.sh) | `curl -SsL https://install.xiecq.top/install/NPS/install.sh \| sudo bash` |
 [Ntp](https://github.com/Xiechengqi/scripts/edit/master/install/Ntp/install.sh) | `curl -SsL https://install.xiecq.top/install/Ntp/install.sh \| sudo bash` |
 [Nvidia-Container-Toolkit](https://github.com/Xiechengqi/scripts/edit/master/install/Nvidia/Nvidia-Container-Toolkit/install.sh) | `curl -SsL https://install.xiecq.top/install/Nvidia/Nvidia-Container-Toolkit/install.sh \| sudo bash` |
+[OMP](https://github.com/Xiechengqi/scripts/edit/master/install/OMP/install.sh) | `curl -SsL https://install.xiecq.top/install/OMP/install.sh \| sudo bash` |
 [Ooklaserver](https://github.com/Xiechengqi/scripts/edit/master/install/Ooklaserver/install.sh) | `curl -SsL https://install.xiecq.top/install/Ooklaserver/install.sh \| sudo bash` |
 [OpenCode](https://github.com/Xiechengqi/scripts/edit/master/install/OpenCode/install.sh) | `curl -SsL https://install.xiecq.top/install/OpenCode/install.sh \| sudo bash` |
 [Openconncet](https://github.com/Xiechengqi/scripts/edit/master/install/Openconncet/install.sh) | `curl -SsL https://install.xiecq.top/install/Openconncet/install.sh \| sudo bash` |
