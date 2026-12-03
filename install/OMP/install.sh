@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+
+#
+# 2026/12/03
+# xiechengqi
+# Install Oh My Pi Cli
+#
+
+source /etc/profile
+BASEURL="https://install.xiecq.top"
+source <(curl -SsL $BASEURL/tool/common.sh)
+
+main() {
+# check location
+countryCode=$(check_if_in_china)
+[ ".${countryCode}" = "." ] && ERROR "Get country location fail ..."
+INFO "Location: ${countryCode}"
+
+# environment
+serviceName="omp"
+binary="omp"
+
+versionUrl="https://build.stencil.so/api/products"
+version=$(curl -SsL ${versionUrl} | jq -r .products[1].latest.version)
+[ ".${version}" != "." ] && version="19.4.1"
+INFO "version: ${version}"
+
+installPath="/data/${serviceName}"
+id=$(curl -SsL ${versionUrl} | jq -r .products[1].latest.id)
+downloadUrl="https://dl.stencil.so/builds/omp/${id}/omp-linux-x64"
+
+# check
+which ${binary} &> /dev/null && YELLOW "${binary} has been installed, please remove $(which ${binary}) first ..." && return 0
+
+# check install path
+EXEC "rm -rf ${installPath}"
+EXEC "mkdir -p ${installPath}/bin"
+
+# link data dir
+export OMP_HOME="$HOME/.omp"
+EXEC "mkdir -p ${OMP_HOME}"
+EXEC "ln -fs ${OMP_HOME} ${installPath}/data"
+
+# env
+cat >> ${installPath}/env << EOF
+### Add To \$HOME/.bashrc
+## Oh My Pi
+export OMP_HOME=\$HOME/.omp
+EOF
+
+# download tarball
+EXEC "curl -SsL ${downloadUrl} -o ${installPath}/bin/${binary} && chmod +x ${installPath}/bin/${binary}"
+
+# register bin
+EXEC "rm -f -v /usr/local/bin/${binary} && ln -fs ${installPath}/bin/${binary} /usr/local/bin/${binary}"
+EXEC "${binary} --version" && ${binary} --version
+
+# upgrade script
+EXEC "curl -SsL ${BASEURL}/install/OMP/upgrade.sh -o ${installPath}/upgrade.sh && chmod +x ${installPath}/upgrade.sh"
+
+# info
+YELLOW "${serviceName} version: ${version}"
+YELLOW "install: ${installPath}"
+YELLOW "Add To $HOME/.bashrc"
+cat ${installPath}/env
+
+}
+
+main $@

@@ -39,6 +39,7 @@ ps -ef | grep -v grep | grep -v upgrade.sh | grep ${binary} && ERROR "${serviceN
 
 # backup
 INFO "mv -v ${installPath}/bin ${installPath}/bin.bak" && mv -v ${installPath}/bin ${installPath}/bin.bak
+EXEC "mkdir -p ${installPath}/bin"
 
 # download tarball
 EXEC "curl -SsL ${downloadUrl} | tar zx --strip-components 1 -C ${installPath}/bin/"
