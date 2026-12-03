@@ -9,6 +9,7 @@
 [Consul](https://github.com/Xiechengqi/scripts/edit/master/install/Consul/install.sh) | `curl -SsL https://install.xiecq.top/install/Consul/install.sh \| sudo bash` |
 [cri-docker](https://github.com/Xiechengqi/scripts/edit/master/install/Docker/cri-docker/install.sh) | `curl -SsL https://install.xiecq.top/install/Docker/cri-docker/install.sh \| sudo bash` |
 [Dashboard](https://github.com/Xiechengqi/scripts/edit/master/install/Helm/Dashboard/install.sh) | `curl -SsL https://install.xiecq.top/install/Helm/Dashboard/install.sh \| sudo bash` |
+[Devin](https://github.com/Xiechengqi/scripts/edit/master/install/Devin/install.sh) | `curl -SsL https://install.xiecq.top/install/Devin/install.sh \| sudo bash` |
 [Docker](https://github.com/Xiechengqi/scripts/edit/master/install/Docker/install.sh) | `curl -SsL https://install.xiecq.top/install/Docker/install.sh \| sudo bash` |
 [EaseProbe](https://github.com/Xiechengqi/scripts/edit/master/install/EaseProbe/install.sh) | `curl -SsL https://install.xiecq.top/install/EaseProbe/install.sh \| sudo bash` |
 [ElasticSearch](https://github.com/Xiechengqi/scripts/edit/master/install/ElasticSearch/install.sh) | `curl -SsL https://install.xiecq.top/install/ElasticSearch/install.sh \| sudo bash` |
