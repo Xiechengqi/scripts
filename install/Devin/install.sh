@@ -39,6 +39,9 @@ EXEC "mkdir -p ${installPath}/src"
 export DEVIN_HOME="$HOME/.local/share/devin"
 EXEC "mkdir -p ${DEVIN_HOME}"
 EXEC "ln -fs ${DEVIN_HOME} ${installPath}/data"
+export DEVIN_CONF="$HOME/.config/devin"
+EXEC "mkdir -p ${DEVIN_CONF}"
+EXEC "ln -fs ${DEVIN_CONF} ${installPath}/conf"
 
 # env
 cat >> ${installPath}/env << EOF
