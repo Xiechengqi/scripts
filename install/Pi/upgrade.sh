@@ -38,7 +38,7 @@ downloadUrl="https://github.com/earendil-works/pi/releases/download/${version}/p
 ps -ef | grep -v grep | grep -v upgrade.sh | grep ${binary} && ERROR "${serviceName} Is Running, Can Not Upgrade ..."
 
 # backup
-INFO "mv -v ${installPath}/bin ${installPath}/bin.bak" && mv -v ${installPath}/bin ${installPath}/bin.bak
+INFO "rm -f -v ${installPath}/bin.bak && mv -v ${installPath}/bin ${installPath}/bin.bak" && rm -f -v ${installPath}/bin.bak && mv -v ${installPath}/bin ${installPath}/bin.bak
 EXEC "mkdir -p ${installPath}/bin"
 
 # download tarball
