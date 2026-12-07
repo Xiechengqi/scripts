@@ -51,8 +51,9 @@ export GEMINI_API_KEY=
 export AGY_HOME=\$HOME/.gemini/antigravity-cli
 export AGY_MODEL=
 [ ".\${AGY_MODEL}" != "." ] && export AGY_MODEL_OPT="--model \${AGY_MODEL}"
-mkdir -p \${AGY_HOME} && echo '{ "modelProvider": "gemini" }' > \${AGY_HOME}/settings.json
+[ ".\${GEMINI_API_KEY}" != "." ] || [ ".\${GOOGLE_GEMINI_BASE_URL}" != "." ] && mkdir -p \${AGY_HOME} && echo '{ "modelProvider": "gemini" }' > \${AGY_HOME}/settings.json
 alias agy="agy --dangerously-skip-permissions \${AGY_MODEL_OPT}"
+
 EOF
 
 # download tarball
