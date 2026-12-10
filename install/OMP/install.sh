@@ -22,7 +22,7 @@ binary="omp"
 
 versionUrl="https://build.stencil.so/api/products"
 version=$(curl -SsL ${versionUrl} | jq -r .products[1].latest.version)
-[ ".${version}" != "." ] && version="19.4.1"
+[ ".${version}" != "." ] && [ ".${version}" != ".null" ] && version="19.4.1"
 INFO "version: ${version}"
 
 installPath="/data/${serviceName}"

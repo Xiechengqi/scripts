@@ -23,7 +23,7 @@ binary="grok"
 # https://x.ai/cli/stable
 versionUrl="https://storage.googleapis.com/grok-build-public-artifacts/cli/stable"
 version=$(curl -SsL ${versionUrl} 2> /dev/null)
-[ ".${version}" != "." ] && version="1.0.92"
+[ ".${version}" != "." ] && [ ".${version}" != ".null" ] && version="1.0.92"
 INFO "version: ${version}"
 
 installPath="/data/${serviceName}"

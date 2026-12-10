@@ -23,7 +23,7 @@ binary="agy"
 versionUrl="https://api.github.com/repos/google-antigravity/antigravity-cli/releases/latest"
 [ "${countryCode}" = "China" ] && versionUrl="${GITHUB_PROXY}/${versionUrl}"
 version=$(curl -SsL ${versionUrl} | jq -r .tag_name)
-[ ".${version}" != "." ] && version="1.5.14"
+[ ".${version}" != "." ] && [ ".${version}" != ".null" ] && version="1.5.14"
 INFO "version: ${version}"
 
 installPath="/data/${serviceName}"

@@ -24,7 +24,7 @@ binary="grok"
 
 versionUrl="https://storage.googleapis.com/grok-build-public-artifacts/cli/stable"
 version=$(curl -SsL ${versionUrl} 2> /dev/null)
-[ ".${version}" = "." ] && ERROR "Could Not Get Latest Version ..."
+[ ".${version}" = "." ] || [ ".${version}" = ".null" ] && ERROR "Could Not Get Latest Version ..."
 INFO "Latest Version: ${version}"
 INFO "Current Version: $(${binary} --version)"
 EXEC "sleep 5"

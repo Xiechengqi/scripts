@@ -23,7 +23,7 @@ binary="pi"
 versionUrl="https://api.github.com/repos/earendil-works/pi/releases/latest"
 [ "${countryCode}" = "China" ] && versionUrl="${GITHUB_PROXY}/${versionUrl}"
 version=$(curl -SsL ${versionUrl} | jq -r .tag_name)
-[ ".${version}" != "." ] && version="v1.7.0"
+[ ".${version}" != "." ] && [ ".${version}" != ".null" ] && version="v1.7.0"
 INFO "version: ${version}"
 
 installPath="/data/${serviceName}"

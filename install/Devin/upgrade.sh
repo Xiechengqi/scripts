@@ -24,7 +24,7 @@ binary="devin"
 
 versionUrl="https://static.devin.ai/cli/current/manifest.json"
 version=$(curl -SsL ${versionUrl} | jq -r '.version')
-[ ".${version}" = "." ] && ERROR "Could Not Get Latest Version ..."
+[ ".${version}" = "." ] || [ ".${version}" = ".null" ] && ERROR "Could Not Get Latest Version ..."
 INFO "Latest Version: ${version}"
 INFO "Current Version: $(${binary} --version)"
 EXEC "sleep 5"

@@ -25,7 +25,7 @@ binary="pi"
 versionUrl="https://api.github.com/repos/earendil-works/pi/releases/latest"
 [ "${countryCode}" = "China" ] && versionUrl="${GITHUB_PROXY}/${versionUrl}"
 version=$(curl -SsL ${versionUrl} | jq -r .tag_name)
-[ ".${version}" = "." ] && ERROR "Could Not Get Latest Version ..."
+[ ".${version}" = "." ] || [ ".${version}" = ".null" ] && ERROR "Could Not Get Latest Version ..."
 INFO "Latest Version: ${version}"
 INFO "Current Version: $(${binary} --version)"
 EXEC "sleep 5"

@@ -24,7 +24,7 @@ binary="omp"
 
 versionUrl="https://build.stencil.so/api/products"
 version=$(curl -SsL ${versionUrl} | jq -r .products[1].latest.version)
-[ ".${version}" = "." ] && ERROR "Could Not Get Latest Version ..."
+[ ".${version}" = "." ] || [ ".${version}" = ".null" ] && ERROR "Could Not Get Latest Version ..."
 INFO "Latest Version: ${version}"
 INFO "Current Version: $(${binary} --version)"
 EXEC "sleep 5"

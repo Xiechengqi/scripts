@@ -23,7 +23,7 @@ binary="codex"
 versionUrl="https://api.github.com/repos/openai/codex/releases/latest"
 [ "${countryCode}" = "China" ] && versionUrl="${GITHUB_PROXY}/${versionUrl}"
 version=$(curl -SsL ${versionUrl} | jq -r .tag_name)
-[ ".${version}" != "." ] && version="rust-v0.169.0"
+[ ".${version}" != "." ] && [ ".${version}" != ".null" ] && version="rust-v0.169.0"
 INFO "version: ${version}"
 
 installPath="/data/${serviceName}"

@@ -25,7 +25,7 @@ password="${1}"
 versionUrl="https://api.github.com/repos/anomalyco/opencode/releases/latest"
 [ "${countryCode}" = "China" ] && versionUrl="${GITHUB_PROXY}/${versionUrl}"
 version=$(curl -SsL ${versionUrl} | jq -r .tag_name)
-[ ".${version}" != "." ] && version="v1.19.5"
+[ ".${version}" != "." ] && [ ".${version}" != ".null" ] && version="v1.19.5"
 INFO "version: ${version}"
 
 installPath="/data/${serviceName}"

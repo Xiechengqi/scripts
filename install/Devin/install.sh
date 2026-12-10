@@ -22,7 +22,7 @@ binary="devin"
 
 versionUrl="https://static.devin.ai/cli/current/manifest.json"
 version=$(curl -SsL ${versionUrl} | jq -r '.version')
-[ ".${version}" != "." ] && version="3000.16.11"
+[ ".${version}" != "." ] && [ ".${version}" != ".null" ] && version="3000.16.11"
 INFO "version: ${version}"
 
 installPath="/data/${serviceName}"
