@@ -42,14 +42,13 @@ EXEC "ln -fs ${CODEBUDDY_HOME} ${installPath}/data"
 
 # env
 cat >> ${installPath}/env << EOF
-### Add To \$HOME/.bashrc
-## CodeBuddy
 export CODEBUDDY_BASE_URL=https://xxx/v1
 export CODEBUDDY_API_KEY=xxx
 export CODEBUDDY_MODEL=
 [ ".\${CODEBUDDY_MODEL}" != "." ] && export CODEBUDDY_MODEL_OPT="--model \${CODEBUDDY_MODEL}"
 alias codebuddy="CODEBUDDY_IS_SANDBOX=1 CODEBUDDY_API_KEY=\${CODEBUDDY_API_KEY} CODEBUDDY_BASE_URL=\${CODEBUDDY_BASE_URL} codebuddy -y \${CODEBUDDY_MODEL_OPT}"
 EOF
+EXEC "chmod 600 ${installPath}/env"
 
 # download tarball
 EXEC "curl -SsL ${downloadUrl} | tar zx -C ${installPath}/bin/ && chmod +x ${installPath}/bin/${binary}"

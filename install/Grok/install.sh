@@ -44,13 +44,12 @@ EXEC "ln -fs ${GROK_HOME} ${installPath}/data"
 
 # env
 cat >> ${installPath}/env << EOF
-### Add To \$HOME/.bashrc
-## Grok
 export GROK_MODELS_BASE_URL=https://xxx/v1
 export XAI_API_KEY=xxx
 export GROK_DEFAULT_MODEL=
 alias grok="GROK_MODELS_BASE_URL=\${GROK_MODELS_BASE_URL} XAI_API_KEY=\${XAI_API_KEY} GROK_DEFAULT_MODEL=\${GROK_DEFAULT_MODEL} grok"
 EOF
+EXEC "chmod 600 ${installPath}/env"
 
 # download
 EXEC "curl -SsL ${downloadUrl} -o ${installPath}/bin/${binary} && chmod +x ${installPath}/bin/${binary}"

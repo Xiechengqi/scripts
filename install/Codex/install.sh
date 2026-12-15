@@ -47,14 +47,13 @@ EXEC "ln -fs ${CODEX_HOME} ${installPath}/data"
 
 # env
 cat >> ${installPath}/env << EOF
-### Add To \$HOME/.bashrc
-## Codex
 export CODEX_BASE_URL=https://xxx/v1
 export CODEX_API_KEY=
 export CODEX_HOME=\$HOME/.codex
 mkdir -p \${CODEX_HOME} && echo -e "model_provider = 'custom-api'\n[model_providers.custom-api]\nname = 'Custom API'\nbase_url = '\${CODEX_BASE_URL}'\nenv_key = 'CODEX_API_KEY'" > \${CODEX_HOME}/config.toml
 alias codex="CODEX_HOME=\${{CODEX_HOME} CODEX_API_KEY=\${{CODEX_API_KEY} codex --search --sandbox=danger-full-access --ask-for-approval=never -c sandbox_workspace_write.network_access=true"
 EOF
+EXEC "chmod 600 ${installPath}/env"
 
 # download tarball
 EXEC "curl -SsL ${downloadUrl} | tar zx -C ${installPath}/bin/ && mv -v ${installPath}/bin/codex-x86_64-unknown-linux-musl ${installPath}/bin/${binary} && chmod +x ${installPath}/bin/${binary}"

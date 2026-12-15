@@ -45,13 +45,12 @@ EXEC "ln -fs ${DEVIN_CONF} ${installPath}/conf"
 
 # env
 cat >> ${installPath}/env << EOF
-### Add To \$HOME/.bashrc
-## Devin
 export DEVIN_BASE_URL=xxx/v1
 export DEVIN_API_KEY=
 export DEVIN_MODEL=
 alias devin="DEVIN_BASE_URL=\${DEVIN_BASE_URL} DEVIN_API_KEY=\${DEVIN_API_KEY} DEVIN_MODEL=\${DEVIN_MODEL} devin --permission-mode yolo"
 EOF
+EXEC "chmod 600 ${installPath}/env"
 
 # download tarball
 EXEC "curl -SsL ${downloadUrl} | tar zx -C ${installPath}/src/"

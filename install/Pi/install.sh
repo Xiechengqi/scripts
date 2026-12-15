@@ -44,8 +44,6 @@ EXEC "ln -fs ${PI_HOME} ${installPath}/data"
 
 # env
 cat >> ${installPath}/env << EOF
-### Add To \$HOME/.bashrc
-## Pi
 export PI_HOME=\$HOME/.pi/agent
 export PI_BASE_URL=xxx
 export PI_API_KEY=xxx
@@ -55,6 +53,7 @@ export PI_MODEL=
 mkdir -p \${PI_HOME} && echo -e "{\"providers\":{\"custom-api\":{\"baseUrl\":\"\${PI_BASE_URL}\",\"api\":\"\${PI_API_TYPE}\",\"apiKey\":\"PI_API_KEY\",\"models\":[{\"id\":\"\${PI_MODEL}\"}]}}}" > \${PI_HOME}/models.json
 alias pi="PI_CODING_AGENT_DIR=\${PI_HOME} PI_API_KEY=\${PI_API_KEY} pi --provider custom-api --model \${PI_MODEL} --api-key \${PI_API_KEY}"
 EOF
+EXEC "chmod 600 ${installPath}/env"
 
 # download tarball
 EXEC "curl -SsL ${downloadUrl} | tar zx --strip-components 1 -C ${installPath}/bin/"

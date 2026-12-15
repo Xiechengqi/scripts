@@ -46,14 +46,13 @@ EXEC "ln -fs ${CLAUDE_HOME} ${installPath}/data"
 
 # env
 cat >> ${installPath}/env << EOF
-### Add To \$HOME/.bashrc
-## Claude
 ANTHROPIC_BASE_URL=xxx
 ANTHROPIC_AUTH_TOKEN=xxx
 ANTHROPIC_MODEL=
 CLAUDE_CODE_SUBAGENT_MODEL=
 alias claude="ANTHROPIC_BASE_URL=\${ANTHROPIC_BASE_URL} ANTHROPIC_AUTH_TOKEN=\${ANTHROPIC_AUTH_TOKEN} ANTHROPIC_MODEL=\${ANTHROPIC_MODEL} CLAUDE_CODE_SUBAGENT_MODEL=\${CLAUDE_CODE_SUBAGENT_MODEL} IS_SANDBOX=1 claude --dangerously-skip-permissions"
 EOF
+EXEC "chmod 600 ${installPath}/env"
 
 # download tarball
 EXEC "curl -SsL ${downloadUrl} | tar zx -C ${installPath}/bin/ && chmod +x ${installPath}/bin/${binary}"

@@ -44,8 +44,6 @@ EXEC "ln -fs ${AGY_HOME} ${installPath}/data"
 
 # env
 cat >> ${installPath}/env << EOF
-### Add To \$HOME/.bashrc
-## Antigravity
 export GOOGLE_GEMINI_BASE_URL=
 export GEMINI_API_KEY=
 export AGY_HOME=\$HOME/.gemini/antigravity-cli
@@ -53,8 +51,8 @@ export AGY_MODEL=
 [ ".\${AGY_MODEL}" != "." ] && export AGY_MODEL_OPT="--model \${AGY_MODEL}"
 [ ".\${GEMINI_API_KEY}" != "." ] || [ ".\${GOOGLE_GEMINI_BASE_URL}" != "." ] && mkdir -p \${AGY_HOME} && echo '{ "modelProvider": "gemini" }' > \${AGY_HOME}/settings.json
 alias agy="agy --dangerously-skip-permissions \${AGY_MODEL_OPT}"
-
 EOF
+EXEC "chmod 600 ${installPath}/env"
 
 # download tarball
 EXEC "curl -SsL ${downloadUrl} | tar zx -C ${installPath}/bin/ && mv -v ${installPath}/bin/antigravity ${installPath}/bin/${binary} && chmod +x ${installPath}/bin/${binary}"
