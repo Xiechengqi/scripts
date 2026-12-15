@@ -1,5 +1,6 @@
 |                           Install                            |                           Command                            |
 | :----------------------------------------------------------: | :----------------------------------------------------------: |
+[agent-browser](https://github.com/Xiechengqi/scripts/edit/master/install/agent-browser/install.sh) | `curl -SsL https://install.xiecq.top/install/agent-browser/install.sh \| sudo bash` |
 [Alloy](https://github.com/Xiechengqi/scripts/edit/master/install/Grafana/Alloy/install.sh) | `curl -SsL https://install.xiecq.top/install/Grafana/Alloy/install.sh \| sudo bash` |
 [Antigravity](https://github.com/Xiechengqi/scripts/edit/master/install/Antigravity/install.sh) | `curl -SsL https://install.xiecq.top/install/Antigravity/install.sh \| sudo bash` |
 [cfw](https://github.com/Xiechengqi/scripts/edit/master/install/cfw/install.sh) | `curl -SsL https://install.xiecq.top/install/cfw/install.sh \| sudo bash` |
