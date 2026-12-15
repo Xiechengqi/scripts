@@ -44,9 +44,12 @@ EXEC "ln -fs ${CODEBUDDY_HOME} ${installPath}/data"
 cat >> ${installPath}/env << EOF
 ### Add To \$HOME/.bashrc
 ## CodeBuddy
-export CODEBUDDY_CUSTOM_API=https://xxx/v1
+export CODEBUDDY_BASE_URL=https://xxx/v1
 export CODEBUDDY_CUSTOM_API_KEY=xxx
-echo '{"models": [{"id": "openai-custom-model","name": "OpenAI Custom Model","api": "openai-responses","url": "'\${CODEBUDDY_CUSTOM_API}'","apiKey": "\${CODEBUDDY_CUSTOM_API_KEY}","supportsToolCall": true,"supportsReasoning": true,"supportsImages": true}]}' > ${CODEBUDDY_HOME}/models.json
+export CODEBUDDY_API_KEY=xxx
+export CODEBUDDY_MODEL=
+[ ".${CODEBUDDY_MODEL}" != "." ] && export CODEBUDDY_MODEL_OPT="--model ${CODEBUDDY_MODEL}"
+alias codebuddy "CODEBUDDY_IS_SANDBOX=1 CODEBUDDY_API_KEY=${CODEBUDDY_API_KEY} CODEBUDDY_BASE_URL=${CODEBUDDY_BASE_URL} codebuddy -y ${CODEBUDDY_MODEL_OPT}"
 EOF
 
 # download tarball
