@@ -15,6 +15,7 @@
 [Docker](https://github.com/Xiechengqi/scripts/edit/master/install/Docker/install.sh) | `curl -SsL https://install.xiecq.top/install/Docker/install.sh \| sudo bash` |
 [EaseProbe](https://github.com/Xiechengqi/scripts/edit/master/install/EaseProbe/install.sh) | `curl -SsL https://install.xiecq.top/install/EaseProbe/install.sh \| sudo bash` |
 [ElasticSearch](https://github.com/Xiechengqi/scripts/edit/master/install/ElasticSearch/install.sh) | `curl -SsL https://install.xiecq.top/install/ElasticSearch/install.sh \| sudo bash` |
+[FFmpeg](https://github.com/Xiechengqi/scripts/edit/master/install/FFmpeg/install.sh) | `curl -SsL https://install.xiecq.top/install/FFmpeg/install.sh \| sudo bash` |
 [Filebeat](https://github.com/Xiechengqi/scripts/edit/master/install/Filebeat/install.sh) | `curl -SsL https://install.xiecq.top/install/Filebeat/install.sh \| sudo bash` |
 [Golang](https://github.com/Xiechengqi/scripts/edit/master/install/Golang/install.sh) | `curl -SsL https://install.xiecq.top/install/Golang/install.sh \| sudo bash` |
 [Goproxy](https://github.com/Xiechengqi/scripts/edit/master/install/Goproxy/install.sh) | `curl -SsL https://install.xiecq.top/install/Goproxy/install.sh \| sudo bash` |
