@@ -62,7 +62,7 @@ EXEC "mkdir -p ${installPath}/bin"
 
 # env
 cat > ${installPath}/env << EOF
-export FREEHAND_BASE_URL
+export FREEHAND_BASE_URL=
 export FREEHAND_API_KEY=
 export FREEHAND_MODEL=
 # reasoning effort for this session, among those the model takes (none: thinking off)
