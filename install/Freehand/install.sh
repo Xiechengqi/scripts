@@ -61,16 +61,18 @@ EXEC "rm -rf ${installPath}/bin ${installPath}/bin.bak ${installPath}/bin.new"
 EXEC "mkdir -p ${installPath}/bin"
 
 # env
-if [ ! -f "${installPath}/env" ]; then
-cat > "${installPath}/env" << 'EOF'
-# Freehand environment variables (chmod 600)
-# Uncomment and fill in what you need, then `source /data/freehand/env`.
-# export OPENAI_API_KEY=
-# export ANTHROPIC_API_KEY=
-# export FREEHAND_HOME="$HOME/.freehand"
+cat > ${installPath}/env << EOF
+export FREEHAND_BASE_URL
+export FREEHAND_API_KEY=
+export FREEHAND_MODEL=
+# reasoning effort for this session, among those the model takes (none: thinking off)
+export FREEHAND_MODEL_REASONING_EFFORT=high
+export FREEHAND_HOME=\$HOME/.freehand
+mkdir -p ${FREEHAND_HOME} && echo '{"gateway": {"api_base": "'${FREEHAND_BASE_URL}'", "api_key_env": "GATEWAY_API_KEY"}, "model": "'${FREEHAND_MODEL}'", "reasoning_effort": "'${FREEHAND_MODEL_REASONING_EFFORT}'"}' > ${FREEHAND_HOME}/config.json
+alias freehand="GATEWAY_API_KEY=${FREEHAND_API_KEY} freehand"
 EOF
-fi
 EXEC "chmod 600 ${installPath}/env"
+EXEC "echo 'source ${installPath}/env' >> $HOME/.bashrc"
 
 # download tarball
 EXEC "curl -SsL ${downloadUrl} | tar zx --no-same-owner -C ${installPath}/bin/ && chmod +x ${installPath}/bin/${binary}"
