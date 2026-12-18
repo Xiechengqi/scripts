@@ -17,6 +17,7 @@
 [ElasticSearch](https://github.com/Xiechengqi/scripts/edit/master/install/ElasticSearch/install.sh) | `curl -SsL https://install.xiecq.top/install/ElasticSearch/install.sh \| sudo bash` |
 [FFmpeg](https://github.com/Xiechengqi/scripts/edit/master/install/FFmpeg/install.sh) | `curl -SsL https://install.xiecq.top/install/FFmpeg/install.sh \| sudo bash` |
 [Filebeat](https://github.com/Xiechengqi/scripts/edit/master/install/Filebeat/install.sh) | `curl -SsL https://install.xiecq.top/install/Filebeat/install.sh \| sudo bash` |
+[Freehand](https://github.com/Xiechengqi/scripts/edit/master/install/Freehand/install.sh) | `curl -SsL https://install.xiecq.top/install/Freehand/install.sh \| sudo bash` |
 [Golang](https://github.com/Xiechengqi/scripts/edit/master/install/Golang/install.sh) | `curl -SsL https://install.xiecq.top/install/Golang/install.sh \| sudo bash` |
 [Goproxy](https://github.com/Xiechengqi/scripts/edit/master/install/Goproxy/install.sh) | `curl -SsL https://install.xiecq.top/install/Goproxy/install.sh \| sudo bash` |
 [Gost](https://github.com/Xiechengqi/scripts/edit/master/install/Gost/install.sh) | `curl -SsL https://install.xiecq.top/install/Gost/install.sh \| sudo bash` |
