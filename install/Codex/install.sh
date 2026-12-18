@@ -54,6 +54,7 @@ mkdir -p \${CODEX_HOME} && echo -e "model_provider = 'custom-api'\n[model_provid
 alias codex="CODEX_HOME=\${{CODEX_HOME} CODEX_API_KEY=\${{CODEX_API_KEY} codex --search --sandbox=danger-full-access --ask-for-approval=never -c sandbox_workspace_write.network_access=true"
 EOF
 EXEC "chmod 600 ${installPath}/env"
+INFO "sed -i \"\#${installPath}/env#d\" $HOME/.profile" && sed -i "\#${installPath}/env#d" $HOME/.profile && EXEC "echo 'source ${installPath}/env' >> $HOME/.profile"
 
 # download tarball
 EXEC "curl -SsL ${downloadUrl} | tar zx -C ${installPath}/bin/ && mv -v ${installPath}/bin/codex-x86_64-unknown-linux-musl ${installPath}/bin/${binary} && chmod +x ${installPath}/bin/${binary}"
@@ -73,7 +74,7 @@ EXEC "curl -SsL ${BASEURL}/install/Codex/upgrade.sh -o ${installPath}/upgrade.sh
 # info
 YELLOW "${serviceName} version: ${version}"
 YELLOW "install: ${installPath}"
-YELLOW "Add To $HOME/.bashrc"
+YELLOW "env: ${insatllPath}/env"
 cat ${installPath}/env
 
 }

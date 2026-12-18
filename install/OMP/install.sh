@@ -53,6 +53,7 @@ mkdir -p \${OMP_HOME} && echo -e "{\"providers\":{\"custom-api\":{\"baseUrl\":\"
 alias omp="OMP_CODING_AGENT_DIR=\${OMP_HOME} OMP_API_KEY=\${OMP_API_KEY} omp --provider custom-api --model \${OMP_MODEL} --api-key \${OMP_API_KEY}"
 EOF
 EXEC "chmod 600 ${installPath}/env"
+INFO "sed -i \"\#${installPath}/env#d\" $HOME/.profile" && sed -i "\#${installPath}/env#d" $HOME/.profile && EXEC "echo 'source ${installPath}/env' >> $HOME/.profile"
 
 # download tarball
 EXEC "curl -SsL ${downloadUrl} -o ${installPath}/bin/${binary} && chmod +x ${installPath}/bin/${binary}"
@@ -67,7 +68,7 @@ EXEC "curl -SsL ${BASEURL}/install/OMP/upgrade.sh -o ${installPath}/upgrade.sh &
 # info
 YELLOW "${serviceName} version: ${version}"
 YELLOW "install: ${installPath}"
-YELLOW "Add To $HOME/.bashrc"
+YELLOW "env: ${insatllPath}/env"
 cat ${installPath}/env
 
 }

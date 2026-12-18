@@ -53,6 +53,7 @@ CLAUDE_CODE_SUBAGENT_MODEL=
 alias claude="ANTHROPIC_BASE_URL=\${ANTHROPIC_BASE_URL} ANTHROPIC_AUTH_TOKEN=\${ANTHROPIC_AUTH_TOKEN} ANTHROPIC_MODEL=\${ANTHROPIC_MODEL} CLAUDE_CODE_SUBAGENT_MODEL=\${CLAUDE_CODE_SUBAGENT_MODEL} IS_SANDBOX=1 claude --dangerously-skip-permissions"
 EOF
 EXEC "chmod 600 ${installPath}/env"
+INFO "sed -i \"\#${installPath}/env#d\" $HOME/.profile" && sed -i "\#${installPath}/env#d" $HOME/.profile && EXEC "echo 'source ${installPath}/env' >> $HOME/.profile"
 
 # download tarball
 EXEC "curl -SsL ${downloadUrl} | tar zx -C ${installPath}/bin/ && chmod +x ${installPath}/bin/${binary}"
@@ -67,7 +68,7 @@ EXEC "curl -SsL ${BASEURL}/install/Claude/upgrade.sh -o ${installPath}/upgrade.s
 # info
 YELLOW "${serviceName} version: ${version}"
 YELLOW "install: ${installPath}"
-YELLOW "Add To $HOME/.bashrc"
+YELLOW "env: ${insatllPath}/env"
 cat ${installPath}/env
 
 }

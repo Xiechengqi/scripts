@@ -49,6 +49,7 @@ export CODEBUDDY_MODEL=
 alias codebuddy="CODEBUDDY_IS_SANDBOX=1 CODEBUDDY_API_KEY=\${CODEBUDDY_API_KEY} CODEBUDDY_BASE_URL=\${CODEBUDDY_BASE_URL} codebuddy -y \${CODEBUDDY_MODEL_OPT}"
 EOF
 EXEC "chmod 600 ${installPath}/env"
+INFO "sed -i \"\#${installPath}/env#d\" $HOME/.profile" && sed -i "\#${installPath}/env#d" $HOME/.profile && EXEC "echo 'source ${installPath}/env' >> $HOME/.profile"
 
 # download tarball
 EXEC "curl -SsL ${downloadUrl} | tar zx -C ${installPath}/bin/ && chmod +x ${installPath}/bin/${binary}"
@@ -63,7 +64,7 @@ EXEC "curl -SsL ${BASEURL}/install/CodeBuddy/upgrade.sh -o ${installPath}/upgrad
 # info
 YELLOW "${serviceName} version: ${version}"
 YELLOW "install: ${installPath}"
-YELLOW "Add To $HOME/.bashrc"
+YELLOW "env: ${insatllPath}/env"
 cat ${installPath}/env
 
 }

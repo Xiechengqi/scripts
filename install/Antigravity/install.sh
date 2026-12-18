@@ -52,7 +52,7 @@ export AGY_MODEL=
 [ ".\${GEMINI_API_KEY}" != "." ] || [ ".\${GOOGLE_GEMINI_BASE_URL}" != "." ] && mkdir -p \${AGY_HOME} && echo '{ "modelProvider": "gemini" }' > \${AGY_HOME}/settings.json
 alias agy="agy --dangerously-skip-permissions \${AGY_MODEL_OPT}"
 EOF
-EXEC "chmod 600 ${installPath}/env"
+INFO "sed -i \"\#${installPath}/env#d\" $HOME/.profile" && sed -i "\#${installPath}/env#d" $HOME/.profile && EXEC "echo 'source ${installPath}/env' >> $HOME/.profile"
 
 # download tarball
 EXEC "curl -SsL ${downloadUrl} | tar zx -C ${installPath}/bin/ && mv -v ${installPath}/bin/antigravity ${installPath}/bin/${binary} && chmod +x ${installPath}/bin/${binary}"
@@ -67,7 +67,7 @@ EXEC "curl -SsL ${BASEURL}/install/Antigravity/upgrade.sh -o ${installPath}/upgr
 # info
 YELLOW "${serviceName} version: ${version}"
 YELLOW "install: ${installPath}"
-YELLOW "Add To $HOME/.bashrc"
+YELLOW "env: ${insatllPath}/env"
 cat ${installPath}/env
 
 }

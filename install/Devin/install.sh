@@ -51,6 +51,7 @@ export DEVIN_MODEL=
 alias devin="DEVIN_BASE_URL=\${DEVIN_BASE_URL} DEVIN_API_KEY=\${DEVIN_API_KEY} DEVIN_MODEL=\${DEVIN_MODEL} devin --permission-mode yolo"
 EOF
 EXEC "chmod 600 ${installPath}/env"
+INFO "sed -i \"\#${installPath}/env#d\" $HOME/.profile" && sed -i "\#${installPath}/env#d" $HOME/.profile && EXEC "echo 'source ${installPath}/env' >> $HOME/.profile"
 
 # download tarball
 EXEC "curl -SsL ${downloadUrl} | tar zx -C ${installPath}/src/"
@@ -65,7 +66,7 @@ EXEC "curl -SsL ${BASEURL}/install/Devin/upgrade.sh -o ${installPath}/upgrade.sh
 # info
 YELLOW "${serviceName} version: ${version}"
 YELLOW "install: ${installPath}"
-YELLOW "Add To $HOME/.bashrc"
+YELLOW "env: ${insatllPath}/env"
 cat ${installPath}/env
 
 }

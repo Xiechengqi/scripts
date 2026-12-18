@@ -54,6 +54,7 @@ mkdir -p \${PI_HOME} && echo -e "{\"providers\":{\"custom-api\":{\"baseUrl\":\"\
 alias pi="PI_CODING_AGENT_DIR=\${PI_HOME} PI_API_KEY=\${PI_API_KEY} pi --provider custom-api --model \${PI_MODEL} --api-key \${PI_API_KEY}"
 EOF
 EXEC "chmod 600 ${installPath}/env"
+INFO "sed -i \"\#${installPath}/env#d\" $HOME/.profile" && sed -i "\#${installPath}/env#d" $HOME/.profile && EXEC "echo 'source ${installPath}/env' >> $HOME/.profile"
 
 # download tarball
 EXEC "curl -SsL ${downloadUrl} | tar zx --strip-components 1 -C ${installPath}/bin/"
@@ -68,7 +69,7 @@ EXEC "curl -SsL ${BASEURL}/install/Pi/upgrade.sh -o ${installPath}/upgrade.sh &&
 # info
 YELLOW "${serviceName} version: ${version}"
 YELLOW "install: ${installPath}"
-YELLOW "Add To $HOME/.bashrc"
+YELLOW "env: ${insatllPath}/env"
 cat ${installPath}/env
 
 }

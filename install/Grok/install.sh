@@ -50,6 +50,7 @@ export GROK_DEFAULT_MODEL=
 alias grok="GROK_MODELS_BASE_URL=\${GROK_MODELS_BASE_URL} XAI_API_KEY=\${XAI_API_KEY} GROK_DEFAULT_MODEL=\${GROK_DEFAULT_MODEL} grok"
 EOF
 EXEC "chmod 600 ${installPath}/env"
+INFO "sed -i \"\#${installPath}/env#d\" $HOME/.profile" && sed -i "\#${installPath}/env#d" $HOME/.profile && EXEC "echo 'source ${installPath}/env' >> $HOME/.profile"
 
 # download
 EXEC "curl -SsL ${downloadUrl} -o ${installPath}/bin/${binary} && chmod +x ${installPath}/bin/${binary}"
@@ -64,7 +65,7 @@ EXEC "curl -SsL ${BASEURL}/install/Grok/upgrade.sh -o ${installPath}/upgrade.sh 
 # info
 YELLOW "${serviceName} version: ${version}"
 YELLOW "install: ${installPath}"
-YELLOW "Add To $HOME/.bashrc"
+YELLOW "env: ${insatllPath}/env"
 cat ${installPath}/env
 
 }

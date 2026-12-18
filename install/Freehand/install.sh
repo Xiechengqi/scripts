@@ -72,7 +72,7 @@ mkdir -p \${FREEHAND_HOME} && echo '{"gateway": {"api_base": "'\${FREEHAND_BASE_
 alias freehand="GATEWAY_API_KEY=\${FREEHAND_API_KEY} freehand"
 EOF
 EXEC "chmod 600 ${installPath}/env"
-EXEC "echo 'source ${installPath}/env' >> $HOME/.bashrc"
+INFO "sed -i \"\#${installPath}/env#d\" $HOME/.profile" && sed -i "\#${installPath}/env#d" $HOME/.profile && EXEC "echo 'source ${installPath}/env' >> $HOME/.profile"
 
 # download tarball
 EXEC "curl -SsL ${downloadUrl} | tar zx --no-same-owner -C ${installPath}/bin/ && chmod +x ${installPath}/bin/${binary}"
@@ -87,7 +87,7 @@ EXEC "curl -SsL ${BASEURL}/install/Freehand/upgrade.sh -o ${installPath}/upgrade
 # info
 YELLOW "${serviceName} version: ${version}"
 YELLOW "install: ${installPath}"
-YELLOW "Add To $HOME/.bashrc"
+YELLOW "env: ${insatllPath}/env"
 cat ${installPath}/env
 
 }
