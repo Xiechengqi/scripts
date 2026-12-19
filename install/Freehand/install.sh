@@ -68,7 +68,7 @@ export FREEHAND_MODEL=
 # reasoning effort for this session, among those the model takes (none: thinking off)
 export FREEHAND_MODEL_REASONING_EFFORT=high
 export FREEHAND_HOME=\$HOME/.freehand
-mkdir -p \${FREEHAND_HOME} && echo '{"gateway": {"api_base": "'\${FREEHAND_BASE_URL}'", "api_key_env": "GATEWAY_API_KEY"}, "model": "'\${FREEHAND_MODEL}'", "reasoning_effort": "'\${FREEHAND_MODEL_REASONING_EFFORT}'"}' > \${FREEHAND_HOME}/config.json
+mkdir -p \${FREEHAND_HOME} && echo '{"gateway": {"api_base": "'\${FREEHAND_BASE_URL}'", "api_key_env": "GATEWAY_API_KEY"}, "model": "'\${FREEHAND_MODEL}'", "reasoning_effort": "'\${FREEHAND_MODEL_REASONING_EFFORT}'","compaction":{"enabled":true,"threshold_tokens":200000,"reserve_tokens":16384,"keep_recent_tokens":20000}}' > \${FREEHAND_HOME}/config.json
 alias freehand="GATEWAY_API_KEY=\${FREEHAND_API_KEY} freehand"
 EOF
 EXEC "chmod 600 ${installPath}/env"
